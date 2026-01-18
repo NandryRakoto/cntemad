@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Administration Revision{% endblock %}</title>
+    
+    <!-- Admin base CSS -->
+    <link rel="stylesheet" href="{% static 'admin/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'admin/css/responsive.css' %}">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'admin/css/custom_admin.css' %}">
+    <link rel="stylesheet" href="{% static 'admin/css/admin_extra.css' %}">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    {% block extrastyle %}{% endblock %}
+    
+    <style>
+        :root {
+            --primary-green: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #d1fae5;
+            --secondary-green: #34d399;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+            --text-light: #9ca3af;
+            --bg-white: #ffffff;
+            --bg-light: #f9fafb;
+            --bg-lighter: #f3f4f6;
+            --border-color: #e5e7eb;
+            --danger: #ef4444;
+        }
+    </style>
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+
+    {% block header %}
+    <div id="header">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+            <div style="flex: 1;">
+                {% block branding %}
+                <h1 id="site-name" style="margin: 0; color: white; font-size: 22px;">
+                    <i class="fas fa-leaf"></i> 
+                    <a href="/admin/" style="color: white; text-decoration: none;">Revision Administration</a>
+                </h1>
+                {% endblock %}
+            </div>
+            {% if user.is_active %}
+            <div style="color: white; text-align: right;">
+                <span style="font-size: 13px;">Connecté en tant que:</span><br>
+                <strong>{{ user.username }}</strong>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block messages %}
+    {% if messages %}
+        <ul class="messagelist">
+            {% for message in messages %}
+            <li class="{% if message.tags %}{{ message.tags }}{% endif %}">
+                <i class="fas fa-{% if message.tags %}{% if 'error' in message.tags %}circle-xmark{% elif 'warning' in message.tags %}triangle-exclamation{% elif 'success' in message.tags %}circle-check{% else %}circle-info{% endif %}{% endif %}"></i>
+                {{ message|escape }}
+            </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    {% endblock %}
+
+    <div id="container">
+        {% block nav-global %}
+        {% endblock %}
+
+        <div style="display: flex; min-height: calc(100vh - 200px);">
+            {% block nav-sidebar %}{% endblock %}
+
+            <div id="content" style="flex: 1; padding: 20px; overflow-y: auto;">
+                {% block content-title %}{% endblock %}
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+    {% block footer %}
+    <footer style="text-align: center; padding: 20px; background: linear-gradient(135deg, #f3f4f6 0%, #ffffff 100%); border-top: 1px solid var(--border-color); margin-top: 20px;">
+        <p style="color: var(--text-gray); font-size: 12px; margin: 0;">
+            <i class="fas fa-copyright"></i> 2025 Revision - Administration Django
+        </p>
+    </footer>
+    {% endblock %}
+
+    {% block extrahead %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,221 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="{% static 'css/modern-theme.css' %}" />
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <button class="sidebar-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="sidebar-title">CntemadTalk</div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="sidebar-nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="{% url 'profile' %}" class="sidebar-nav-item">
+                <i class="fas fa-user"></i>
+                <span>Mon Profil</span>
+            </a>
+            <a href="{% url 'add_pub' %}" class="sidebar-nav-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>Nouvelle Publication</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">
+                    {% if request.user.photo %}
+                        <img src="{{ request.user.photo.url }}" alt="{{ request.user.username }}">
+                    {% else %}
+                        <i class="fas fa-user"></i>
+                    {% endif %}
+                </div>
+                <div class="sidebar-user-info">
+                    <div class="sidebar-username">{{ request.user.username }}</div>
+                </div>
+            </div>
+            <button class="sidebar-logout-btn" onclick="showLogoutModal(event)">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Déconnexion</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- OVERLAY -->
+    <div class="overlay"></div>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="header-container">
+            <button class="hamburger-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="header-title">Bienvenue, {{ user.username }}</h1>
+            <div class="header-actions">
+                <a href="{% url 'add_pub' %}" class="header-btn">
+                    <i class="fas fa-plus"></i>
+                    <span>Nouvelle Publication</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+        <!-- SUCCESS MESSAGE -->
+        {% if message %}
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            {{ message }}
+        </div>
+        {% endif %}
+
+        <!-- PUBLICATIONS SECTION -->
+        <section class="publications-section">
+            <div class="publications-container">
+                {% if pub %}
+                    {% for publication in pub %}
+                    <article class="publication-card">
+                        <!-- PUBLICATION HEADER -->
+                        <div class="publication-header">
+                            <div class="author-info">
+                                <div class="author-avatar">
+                                    {% if publication.auteur.photo %}
+                                        <img src="{{ publication.auteur.photo.url }}" alt="{{ publication.auteur.username }}" class="avatar-img">
+                                    {% else %}
+                                        <img src="{% static 'images/photo_default.png' %}" alt="Default Avatar" class="avatar-img">
+                                    {% endif %}
+                                </div>
+                                <div class="author-details">
+                                    <a href="{% url 'profile_user' publication.auteur.username %}" style="text-decoration: none; color: inherit;">
+                                        <h3 class="author-name">{{ publication.auteur.username }}</h3>
+                                    </a>
+                                    <div class="author-meta">
+                                        {% if publication.auteur.filiere %}
+                                            <span class="meta-badge filiere">
+                                                <i class="fas fa-book"></i> {{ publication.auteur.filiere }}
+                                            </span>
+                                        {% endif %}
+                                        {% if publication.auteur.niveau %}
+                                            <span class="meta-badge niveau">
+                                                <i class="fas fa-graduation-cap"></i> {{ publication.auteur.niveau }}
+                                            </span>
+                                        {% endif %}
+                                    </div>
+                                    <span class="publication-date">
+                                        <i class="fas fa-clock"></i> {{ publication.date_publication|date:"d M Y \à H:i" }}
+                                    </span>
+                                </div>
+                            </div>
+                            <!-- ACTION MENU FOR PUBLICATION -->
+                            {% if request.user == publication.auteur %}
+                            <div class="publication-actions">
+                                <button class="action-menu-btn" data-type="publication" data-id="{{ publication.id }}">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <div class="action-menu hidden">
+                                    <button class="action-item edit-publication" data-id="{{ publication.id }}" data-content="{{ publication.contenu|escapejs }}">
+                                        <i class="fas fa-edit"></i> Modifier
+                                    </button>
+                                    <button class="action-item delete-publication" data-id="{{ publication.id }}">
+                                        <i class="fas fa-trash"></i> Supprimer
+                                    </button>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- PUBLICATION CONTENT -->
+                        <div class="publication-content">
+                            <p class="content-text">{{ publication.contenu }}</p>
+                        </div>
+
+                        <!-- PUBLICATION IMAGE -->
+                        {% if publication.image %}
+                        <div class="publication-image">
+                            <img src="{{ publication.image.url }}" alt="Publication Image" class="pub-img">
+                        </div>
+                        {% endif %}
+
+                        <!-- PUBLICATION FOOTER -->
+                        <div class="publication-footer">
+                            <button class="like-btn" data-id="{{ publication.id }}">
+                                {% if request.user in publication.liked.all %}
+                                <i class="fas fa-heart" style="color: #ef4444;"></i>
+                                {% else %}
+                                <i class="fas fa-heart"></i>
+                                {% endif %}
+                                <span class="count-{{ publication.id }}">{{ publication.liked.count }}</span>
+                            </button>
+                            <a href="{% url 'publication_detail' publication.id %}" style="flex: 1; text-decoration: none;">
+                                <button class="comment-btn" style="width: 100%;">
+                                    <i class="fas fa-comment"></i>
+                                    <span>{{ publication.comments.count }} Commentaire{{ publication.comments.count|pluralize }}</span>
+                                </button>
+                            </a>
+                        </div>
+                    </article>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-publications">
+                        <i class="fas fa-inbox"></i>
+                        <h2>Aucune publication pour le moment</h2>
+                        <p>Soyez le premier à partager quelque chose !</p>
+                        <a href="{% url 'add_pub' %}" class="btn btn-primary" style="display: flex;justify-content: center;align-items: center;flex-direction: column;">
+                            <i class="fas fa-plus" style="font-size: 25px;text-align: center"></i> Créer une publication
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+
+    <!-- LOGOUT MODAL -->
+    <div id="logoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirmation de déconnexion</h2>
+                <button class="close-btn" onclick="hideLogoutModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir vous déconnecter ?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="hideLogoutModal()">Annuler</button>
+                <a href="{% url 'logout' %}" class="btn-logout">Déconnexion</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+    <script src="{% static 'js/edit-delete.js' %}"></script>
+    <script>
+        // Auto-hide success messages
+        const alerts = document.querySelectorAll('.alert-success');
+        alerts.forEach(alert => {
+            setTimeout(() => {
+                alert.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => {
+                    alert.remove();
+                }, 300);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

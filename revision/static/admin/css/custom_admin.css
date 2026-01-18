@@ -1,0 +1,552 @@
+/* ============================================
+   ADMIN CUSTOM DESIGN - REVISION
+   ============================================ */
+
+:root {
+    --primary-green: #10b981;
+    --primary-dark: #059669;
+    --primary-light: #d1fae5;
+    --secondary-green: #34d399;
+    --text-dark: #1f2937;
+    --text-gray: #6b7280;
+    --text-light: #9ca3af;
+    --bg-white: #ffffff;
+    --bg-light: #f9fafb;
+    --bg-lighter: #f3f4f6;
+    --border-color: #e5e7eb;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+}
+
+/* ============================================
+   BODY ET LAYOUT GÉNÉRAL
+   ============================================ */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+/* ============================================
+   HEADER ET BRANDING
+   ============================================ */
+#header {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-dark) 100%);
+    border-bottom: 3px solid var(--primary-dark);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 15px 20px;
+}
+
+#header a:link,
+#header a:visited {
+    color: white;
+    font-weight: 600;
+}
+
+#header a:hover {
+    color: var(--primary-light);
+}
+
+#user-tools {
+    background-color: var(--primary-dark);
+    border-top: 1px solid var(--primary-dark);
+    padding: 10px 20px;
+}
+
+#user-tools a {
+    color: white;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+#user-tools a:hover {
+    color: var(--primary-light);
+    text-decoration: underline;
+}
+
+/* ============================================
+   SIDEBAR NAVIGATION
+   ============================================ */
+#sidebar {
+    background-color: var(--bg-white);
+    border-right: 1px solid var(--border-color);
+}
+
+#sidebar h2 {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 15px 20px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--primary-dark);
+}
+
+#sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#sidebar li {
+    border-bottom: 1px solid var(--border-color);
+}
+
+#sidebar a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+#sidebar a:hover {
+    background-color: var(--primary-light);
+    border-left-color: var(--primary-green);
+    color: var(--primary-dark);
+    font-weight: 500;
+}
+
+/* ============================================
+   CONTENU PRINCIPAL
+   ============================================ */
+#content {
+    background-color: var(--bg-white);
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.breadcrumbs {
+    background-color: var(--bg-lighter);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    border-radius: 8px 8px 0 0;
+}
+
+.breadcrumbs a {
+    color: var(--primary-green);
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ============================================
+   TABLEAUX (LISTES)
+   ============================================ */
+#result_list {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+#result_list thead {
+    background-color: var(--bg-lighter);
+    border-top: 2px solid var(--border-color);
+    border-bottom: 2px solid var(--border-color);
+}
+
+#result_list th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-dark);
+    border-right: 1px solid var(--border-color);
+}
+
+#result_list th:last-child {
+    border-right: none;
+}
+
+#result_list tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+#result_list tbody tr:hover {
+    background-color: var(--primary-light);
+}
+
+#result_list td {
+    padding: 12px 15px;
+    color: var(--text-dark);
+}
+
+#result_list td a {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+#result_list td a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ============================================
+   FORMULAIRES
+   ============================================ */
+.form-row {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-row:last-child {
+    border-bottom: none;
+}
+
+.form-row label {
+    display: block;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-dark);
+    background-color: var(--bg-white);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    background-color: var(--bg-white);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: monospace;
+}
+
+/* ============================================
+   BOUTONS
+   ============================================ */
+.submit-row {
+    background-color: var(--bg-lighter);
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+input[type="submit"],
+.button,
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+input[type="submit"],
+.button.default {
+    background-color: var(--primary-green);
+    color: white;
+}
+
+input[type="submit"]:hover,
+.button.default:hover {
+    background-color: var(--primary-dark);
+    box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+}
+
+.button.deletelink {
+    background-color: var(--danger);
+    color: white;
+}
+
+.button.deletelink:hover {
+    background-color: #dc2626;
+}
+
+a.button,
+.button {
+    background-color: var(--bg-lighter);
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+}
+
+a.button:hover,
+.button:hover {
+    background-color: var(--border-color);
+    color: var(--text-dark);
+}
+
+/* ============================================
+   FIELDSETS (SECTIONS DE FORMULAIRE)
+   ============================================ */
+fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin: 15px 0;
+    padding: 15px;
+    background-color: var(--bg-white);
+}
+
+fieldset h2 {
+    background-color: var(--bg-lighter);
+    padding: 10px 15px;
+    margin: -15px -15px 15px -15px;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 5px 5px 0 0;
+    font-size: 16px;
+    color: var(--text-dark);
+}
+
+fieldset.collapse h2 {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    cursor: pointer;
+    user-select: none;
+}
+
+.collapse h2:before {
+    content: "▶ ";
+    margin-right: 5px;
+}
+
+.collapse.collapsed h2:before {
+    content: "▼ ";
+}
+
+/* ============================================
+   MESSAGES
+   ============================================ */
+.messagelist {
+    list-style: none;
+    padding: 0;
+    margin: 15px 20px;
+}
+
+.messagelist li {
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border-left: 4px solid;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.messagelist .error {
+    background-color: #fecaca;
+    border-left-color: var(--danger);
+    color: #7f1d1d;
+}
+
+.messagelist .warning {
+    background-color: #fed7aa;
+    border-left-color: var(--warning);
+    color: #7c2d12;
+}
+
+.messagelist .success {
+    background-color: #d1fae5;
+    border-left-color: var(--primary-green);
+    color: #065f46;
+}
+
+.messagelist .info {
+    background-color: #bfdbfe;
+    border-left-color: #3b82f6;
+    color: #1e3a8a;
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.pagination a,
+.pagination span {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--primary-green);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.pagination a:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.pagination .this-page {
+    background-color: var(--primary-green);
+    color: white;
+    border-color: var(--primary-dark);
+}
+
+/* ============================================
+   FILTRES (SIDEBAR)
+   ============================================ */
+#changelist-filter {
+    background-color: var(--bg-white);
+    border-left: 1px solid var(--border-color);
+    padding: 15px 0;
+}
+
+#changelist-filter h2 {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 15px 20px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--primary-light);
+}
+
+#changelist-filter ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#changelist-filter ul li {
+    padding: 8px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#changelist-filter ul li:last-child {
+    border-bottom: none;
+}
+
+#changelist-filter a {
+    color: var(--primary-green);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+#changelist-filter a:hover,
+#changelist-filter a.selected {
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+/* ============================================
+   BARRE DE RECHERCHE
+   ============================================ */
+#toolbar {
+    background-color: var(--bg-lighter);
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+#toolbar form {
+    display: flex;
+    gap: 10px;
+}
+
+#searchbar {
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+#searchbar:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* ============================================
+   INLINER ADMIN
+   ============================================ */
+.inline-model {
+    margin: 20px 0;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.inline-model h2 {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 15px 20px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.inline-model .add-row {
+    background-color: var(--bg-lighter);
+    padding: 15px 20px;
+    border-top: 1px solid var(--border-color);
+    cursor: pointer;
+}
+
+.inline-model .add-row a {
+    color: var(--primary-green);
+    text-decoration: none;
+}
+
+.inline-model .add-row a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    #sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    #content {
+        margin: 10px;
+    }
+
+    .submit-row {
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    input[type="submit"],
+    .button {
+        width: 100%;
+    }
+}

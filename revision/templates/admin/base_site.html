@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Administration Revision{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'admin/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'admin/css/responsive.css' %}">
+    <link rel="stylesheet" href="{% static 'admin/css/custom_admin.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    {% block extrastyle %}{% endblock %}
+</head>
+<body>
+    {% block header %}
+    <div id="header">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1 style="margin: 0; color: white;">
+                    <i class="fas fa-leaf"></i> Revision Administration
+                </h1>
+            </div>
+            {% if user.is_active %}
+            <div style="color: white;">
+                Connecté en tant que: <strong>{{ user.username }}</strong>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endblock %}
+
+    {% block messages %}{% endblock %}
+
+    <div id="container">
+        {% block nav-global %}
+        {% endblock %}
+
+        <div style="display: flex; height: calc(100vh - 150px);">
+            {% block nav-sidebar %}{% endblock %}
+
+            <div style="flex: 1; overflow: auto;">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+    {% block footer %}
+    <footer style="text-align: center; padding: 20px; background-color: var(--bg-lighter); border-top: 1px solid var(--border-color); margin-top: 20px;">
+        <p style="color: var(--text-gray); font-size: 13px;">
+            Revision © 2025 | Administration Django
+        </p>
+    </footer>
+    {% endblock %}
+</body>
+</html>

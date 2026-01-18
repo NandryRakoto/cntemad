@@ -1,0 +1,77 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Administration Revision - Tableau de Bord{% endblock %}
+
+{% block content %}
+<div style="max-width: 1200px; margin: 0 auto;">
+    <div style="margin-bottom: 30px;">
+        <h2 style="color: var(--text-dark); margin-bottom: 10px;">
+            <i class="fas fa-tachometer-alt"></i> Tableau de Bord
+        </h2>
+        <p style="color: var(--text-gray); margin: 0;">Bienvenue dans l'administration Revision</p>
+    </div>
+
+    {% if app_list %}
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+        {% for app in app_list %}
+        <div style="background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: all 0.3s ease;">
+            <div style="background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-dark) 100%); padding: 20px; color: white;">
+                <h3 style="margin: 0; font-size: 16px;">
+                    {% if app.name == "Accounts" %}
+                        <i class="fas fa-users"></i> Gestion des Utilisateurs
+                    {% elif app.name == "Dashboard" %}
+                        <i class="fas fa-chart-line"></i> Gestion du Contenu
+                    {% elif app.name == "Authentification et autorisation" %}
+                        <i class="fas fa-lock"></i> Authentification
+                    {% else %}
+                        {{ app.name }}
+                    {% endif %}
+                </h3>
+            </div>
+            <div style="padding: 15px;">
+                {% if app.models %}
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        {% for model in app.models %}
+                        <li style="margin-bottom: 10px;">
+                            <a href="{{ model.admin_url }}" style="color: var(--primary-green); text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+                                {% if "Publication" in model.name %}
+                                    <i class="fas fa-file-pen"></i>
+                                {% elif "Commentaire" in model.name %}
+                                    <i class="fas fa-comments"></i>
+                                {% elif "Utilisateur" in model.name %}
+                                    <i class="fas fa-user"></i>
+                                {% else %}
+                                    <i class="fas fa-circle"></i>
+                                {% endif %}
+                                {{ model.name }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div style="margin-top: 40px; padding: 20px; background: var(--primary-light); border-left: 4px solid var(--primary-green); border-radius: 6px;">
+        <h4 style="margin-top: 0; color: var(--primary-dark);">
+            <i class="fas fa-lightbulb"></i> Besoin d'aide?
+        </h4>
+        <p style="margin: 10px 0; color: var(--text-dark);">
+            Consulte la documentation complète de l'administration: 
+            <a href="https://docs.djangoproject.com/en/stable/ref/contrib/admin/" target="_blank" style="color: var(--primary-green); font-weight: 600;">Documentation Django Admin</a>
+        </p>
+    </div>
+</div>
+
+<style>
+    @media (max-width: 768px) {
+        .admin-dashboard {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
+{% endblock %}

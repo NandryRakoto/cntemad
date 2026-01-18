@@ -1,0 +1,273 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publication de {{ pub.auteur.username }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/modern-theme.css' %}">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <button class="sidebar-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="sidebar-title">Revision</div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="sidebar-nav-item">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="{% url 'profile' %}" class="sidebar-nav-item">
+                <i class="fas fa-user"></i>
+                <span>Mon Profil</span>
+            </a>
+            <a href="{% url 'add_pub' %}" class="sidebar-nav-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>Nouvelle Publication</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">
+                    {% if request.user.photo %}
+                        <img src="{{ request.user.photo.url }}" alt="{{ request.user.username }}">
+                    {% else %}
+                        <i class="fas fa-user"></i>
+                    {% endif %}
+                </div>
+                <div class="sidebar-user-info">
+                    <div class="sidebar-username">{{ request.user.username }}</div>
+                </div>
+            </div>
+            <button class="sidebar-logout-btn" onclick="showLogoutModal(event)">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Déconnexion</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- OVERLAY -->
+    <div class="overlay"></div>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="header-container">
+            <button class="hamburger-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="header-title">Publication de {{ pub.auteur.username }}</h1>
+            <div class="header-actions">
+                <a href="{% url 'dashboard' %}" class="header-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Retour</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+        <div class="publications-container">
+            <article class="publication-card">
+                <!-- PUBLICATION HEADER -->
+                <div class="publication-header">
+                    <div class="author-info">
+                        <div class="author-avatar">
+                            {% if pub.auteur.photo %}
+                                <img src="{{ pub.auteur.photo.url }}" alt="{{ pub.auteur.username }}" class="avatar-img">
+                            {% else %}
+                                <img src="{% static 'images/photo_default.png' %}" alt="Default Avatar" class="avatar-img">
+                            {% endif %}
+                        </div>
+                        <div class="author-details">
+                            <a href="{% url 'profile_user' pub.auteur.username %}" style="text-decoration: none; color: inherit;">
+                                <h3 class="author-name">{{ pub.auteur.username }}</h3>
+                            </a>
+                            <div class="author-meta">
+                                {% if pub.auteur.filiere %}
+                                    <span class="meta-badge filiere">
+                                        <i class="fas fa-book"></i> {{ pub.auteur.filiere }}
+                                    </span>
+                                {% endif %}
+                                {% if pub.auteur.niveau %}
+                                    <span class="meta-badge niveau">
+                                        <i class="fas fa-graduation-cap"></i> {{ pub.auteur.niveau }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                            <span class="publication-date">
+                                <i class="fas fa-clock"></i> {{ pub.date_publication|date:"d M Y \à H:i" }}
+                            </span>
+                        </div>
+                    </div>
+                    <!-- ACTION MENU FOR PUBLICATION -->
+                    {% if request.user == pub.auteur %}
+                    <div class="publication-actions">
+                        <button class="action-menu-btn" data-type="publication" data-id="{{ pub.id }}">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <div class="action-menu hidden">
+                            <button class="action-item edit-publication" data-id="{{ pub.id }}" data-content="{{ pub.contenu|escapejs }}">
+                                <i class="fas fa-edit"></i> Modifier
+                            </button>
+                            <button class="action-item delete-publication" data-id="{{ pub.id }}">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </button>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- PUBLICATION CONTENT -->
+                <div class="publication-content">
+                    <p class="content-text">{{ pub.contenu }}</p>
+                </div>
+
+                <!-- PUBLICATION IMAGE -->
+                {% if pub.image %}
+                <div class="publication-image">
+                    <img src="{{ pub.image.url }}" alt="Publication Image" class="pub-img">
+                </div>
+                {% endif %}
+
+                <!-- PUBLICATION FOOTER -->
+                <div class="publication-footer">
+                    <button class="like-btn" data-id="{{ pub.id }}">
+                        {% if request.user in pub.liked.all %}
+                            <i class="fas fa-heart" style="color: #ef4444;"></i>
+                        {% else %}
+                            <i class="fas fa-heart"></i>
+                        {% endif %}
+                        <span class="count-{{ pub.id }}">{{ pub.liked.count }}</span>
+                    </button>
+                    <button class="comment-btn">
+                        <i class="fas fa-comment"></i>
+                        <span>{{ pub.comments.count }} Commentaire{{ pub.comments.count|pluralize }}</span>
+                    </button>
+                </div>
+
+                <!-- COMMENTS SECTION -->
+                <div class="comments-section">
+                    <div class="comment-form">
+                        <textarea class="comment-input" data-id="{{ pub.id }}" placeholder="Ajouter un commentaire..."></textarea>
+                        <button class="comment-send-btn" data-id="{{ pub.id }}">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                    <div class="comments-list">
+                        {% for c in pub.comments.all %}
+                            <div class="comment-item">
+                                <div class="comment-author-row">
+                                    <div class="comment-author">
+                                        <i class="fas fa-user-circle"></i> {{ c.auteur.username }}
+                                    </div>
+                                    <!-- ACTION MENU FOR COMMENT -->
+                                    {% if request.user == c.auteur %}
+                                    <div class="comment-actions">
+                                        <button class="action-menu-btn comment-menu-btn" data-type="comment" data-id="{{ c.id }}">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                        <div class="action-menu hidden">
+                                            <button class="action-item edit-comment" data-id="{{ c.id }}" data-content="{{ c.contenu|escapejs }}">
+                                                <i class="fas fa-edit"></i> Modifier
+                                            </button>
+                                            <button class="action-item delete-comment" data-id="{{ c.id }}">
+                                                <i class="fas fa-trash"></i> Supprimer
+                                            </button>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                <p class="comment-content">{{ c.contenu }}</p>
+                            </div>
+                        {% empty %}
+                            <p style="text-align: center; color: var(--text-light); padding: 20px;">
+                                <i class="fas fa-comments"></i> Aucun commentaire pour le moment
+                            </p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- LOGOUT MODAL -->
+    <div id="logoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirmation de déconnexion</h2>
+                <button class="close-btn" onclick="hideLogoutModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir vous déconnecter ?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="hideLogoutModal()">Annuler</button>
+                <a href="{% url 'logout' %}" class="btn-logout">Déconnexion</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+    <script src="{% static 'js/edit-delete.js' %}"></script>
+    <script>
+        // Comment functionality
+        document.querySelectorAll('.comment-send-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const publicationId = this.dataset.id;
+                const textarea = document.querySelector(`.comment-input[data-id="${publicationId}"]`);
+                const contenu = textarea.value.trim();
+
+                if (!contenu) {
+                    alert('Veuillez entrer un commentaire');
+                    return;
+                }
+
+                fetch('/dashboard/add_comment/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: `publication_id=${publicationId}&contenu=${encodeURIComponent(contenu)}`
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert(data.error);
+                    } else {
+                        textarea.value = '';
+                        location.reload();
+                    }
+                });
+            });
+        });
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>
